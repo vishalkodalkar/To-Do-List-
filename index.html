@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T0-Do-List App - Easy Tutorials</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="todo-app">
+      <h2>
+        To-Do-List
+        <img src="./images/icon.png" alt="icon image">
+        <!-- Dark mode toggle button -->
+        <button id="dark-mode-toggle" class="mode-btn" aria-label="Toggle dark mode">🌙</button>
+      </h2>
+
+      <div class="row">
+        <input type="text" id="input-box" placeholder="Add your text">
+        <button onclick="AddTask()">add</button>
+      </div>
+
+      <ul id="list-container">
+        <!-- tasks go here -->
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

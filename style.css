@@ -1,0 +1,176 @@
+/* --- theme variables --- */
+:root{
+  --bg1: #153677;
+  --bg2: hsl(287, 11%, 69%);
+  --card-bg: #ffffff;
+  --text-color: #002765;
+  --row-bg: #edeef0;
+  --button-bg: #ff5945;
+  --button-text: #ffffff;
+  --input-placeholder: #777;
+  --li-color: #000000;
+  --li-checked-color: #555555;
+  --span-color: #555555;
+  --container-padding: 10px;
+}
+
+/* Dark theme overrides */
+:root.dark,
+html.dark,
+body.dark {
+  --bg1: #0b1220;
+  --bg2: #16202b;
+  --card-bg: #0f1724;
+  --text-color: #e6eef8;
+  --row-bg: #111827;
+  --button-bg: #ff8066;
+  --button-text: #0f1724;
+  --input-placeholder: #9aa7b7;
+  --li-color: #cbd5e1;
+  --li-checked-color: #7b95ad;
+  --span-color: #cbd5e1;
+}
+
+/* reset */
+*{
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+}
+
+/* container uses gradient based on variables */
+.container{
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--bg1), var(--bg2));
+  padding: var(--container-padding);
+}
+
+/* card */
+.todo-app{
+  width: 100%;
+  max-width: 540px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  margin: 100px auto 20px;
+  padding: 40px 30px 70px;
+  border-radius: 10px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* heading */
+.todo-app h2{
+  color: var(--text-color);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: flex-start;
+}
+
+/* icon */
+.todo-app h2 img{
+  width: 30px;
+  margin-left: 10px;
+}
+
+/* dark mode toggle button */
+.mode-btn{
+  margin-left: auto;         /* pushes button to the right of the header */
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--text-color);
+}
+.mode-btn:hover{
+  background: rgba(0,0,0,0.06);
+}
+
+/* input row */
+.row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #4c6d8e;
+  border-radius: 30px;
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+input{
+  flex: 1;
+  border: none;
+  outline: none;
+  background: #4c6d8e;
+  font-size: 14px;
+  color: var(--li-color);
+}
+input::placeholder{
+  color: var(--input-placeholder);
+}
+button{
+  border: none;
+  outline: none;
+  padding: 16px 50px;
+  background: var(--button-bg);
+  color: var(--button-text);
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 40px;
+  transition: opacity 0.15s ease;
+}
+button:hover{ opacity: 0.95; }
+
+/* list items */
+ul li{
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px 12px 50px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+  color: var(--li-color);
+}
+
+/* circle icon before li (images unchanged) */
+ul li::before{
+  content: '';
+  position: absolute;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background-image: url(images/unchecked.png);
+  background-size: cover;
+  background-position: center;
+  top: 12px;
+  left: 8px;
+}
+
+/* checked item styles */
+ul li.checked{
+  color: var(--li-checked-color);
+  text-decoration: line-through;
+}
+ul li.checked::before{
+  background-image: url(images/checked.jpg);
+}
+
+/* delete span (×) */
+ul li span{
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  color: var(--span-color);
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+}
+ul li span:hover{
+  background: var(--row-bg);
+}
